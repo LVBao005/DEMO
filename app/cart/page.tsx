@@ -163,7 +163,7 @@ export default function CartPage() {
               <div className="flex justify-between text-sm text-slate-600">
                 <span>Tạm tính ({totalItems} sản phẩm)</span>
                 <span className="font-semibold text-slate-900">
-                  ${totalPrice.toLocaleString()}
+                  ${totalPrice.toLocaleString("en-US")}
                 </span>
               </div>
 
@@ -180,7 +180,7 @@ export default function CartPage() {
 
               {shippingFee > 0 && (
                 <p className="text-[11px] text-amber-700 bg-amber-50 p-2.5 rounded-lg border border-amber-200">
-                  💡 Mua thêm ${(300 - totalPrice).toLocaleString()} để được miễn phí vận chuyển!
+                  💡 Mua thêm ${(300 - totalPrice).toLocaleString("en-US")} để được miễn phí vận chuyển!
                 </p>
               )}
 
@@ -192,7 +192,7 @@ export default function CartPage() {
                   <span className="text-xs text-slate-400">Đã bao gồm VAT</span>
                 </div>
                 <span id="cart-total-price" className="text-2xl font-extrabold text-indigo-600">
-                  ${grandTotal.toLocaleString()}
+                  ${grandTotal.toLocaleString("en-US")}
                 </span>
               </div>
 

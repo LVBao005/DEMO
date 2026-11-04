@@ -41,7 +41,7 @@ export function CartItem({ item }: CartItemProps) {
             {item.name}
           </h4>
           <span className="text-sm font-medium text-slate-500 mt-1">
-            Đơn giá: <strong className="text-slate-800">${item.price.toLocaleString()}</strong>
+            Đơn giá: <strong className="text-slate-800">${item.price.toLocaleString("en-US")}</strong>
           </span>
         </div>
       </div>
@@ -75,7 +75,7 @@ export function CartItem({ item }: CartItemProps) {
         <div className="text-right min-w-[90px]">
           <span className="block text-xs text-slate-400">Thành tiền</span>
           <span className="text-base font-bold text-slate-900">
-            ${subtotal.toLocaleString()}
+            ${subtotal.toLocaleString("en-US")}
           </span>
         </div>
 

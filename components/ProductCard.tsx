@@ -78,7 +78,7 @@ export function ProductCard({ product }: ProductCardProps) {
 
         <div className="flex items-baseline justify-between pt-2 border-t border-slate-100">
           <span className="text-2xl font-bold text-slate-900">
-            ${product.price.toLocaleString()}
+            ${product.price.toLocaleString("en-US")}
           </span>
           {product.rating && (
             <span className="text-xs font-semibold text-amber-600 bg-amber-50 px-2 py-0.5 rounded-full">
