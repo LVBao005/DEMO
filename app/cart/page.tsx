@@ -26,8 +26,6 @@ export default function CartPage() {
     return (
       <main
         id="cart-section"
-        data-testid="cart-section"
-        data-testid-drawer="cart-drawer"
         data-testid="cart-drawer"
         className="container mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 text-center"
       >
@@ -86,8 +84,6 @@ export default function CartPage() {
     return (
       <main
         id="cart-section"
-        data-testid="cart-section"
-        data-testid-drawer="cart-drawer"
         data-testid="cart-drawer"
         className="container mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8"
       >
@@ -119,8 +115,6 @@ export default function CartPage() {
   return (
     <main
       id="cart-section"
-      data-testid="cart-section"
-      data-testid-drawer="cart-drawer"
       data-testid="cart-drawer"
       className="container mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8"
     >
@@ -206,7 +200,6 @@ export default function CartPage() {
                 <span
                   id="cart-total-price"
                   data-testid="cart-total-price"
-                  data-testid-total="cart-total"
                   className="total-price cart-total text-2xl font-extrabold text-indigo-600"
                 >
                   {grandTotal.toLocaleString("vi-VN")} ₫

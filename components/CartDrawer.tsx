@@ -50,10 +50,8 @@ export function CartDrawer() {
           role="dialog"
           aria-modal="true"
           id="cart-section"
-          data-testid="cart-section"
-          data-testid-drawer="cart-drawer"
           data-testid="cart-drawer"
-          className="cart-drawer w-screen max-w-md bg-white shadow-2xl flex flex-col h-full animate-in slide-in-from-right duration-300 z-10"
+          className="cart-drawer cart-section w-screen max-w-md bg-white shadow-2xl flex flex-col h-full animate-in slide-in-from-right duration-300 z-10"
         >
           {/* Header */}
           <div className="flex items-center justify-between px-6 py-5 border-b border-slate-200">
@@ -160,7 +158,7 @@ export function CartDrawer() {
                             size="sm"
                             onClick={() => removeFromCart(item.id)}
                             aria-label="Xóa"
-                            className="text-red-500 hover:text-red-700 hover:bg-red-50 h-7 px-2 text-xs flex items-center gap-1"
+                            className="remove-cart-item-btn text-red-500 hover:text-red-700 hover:bg-red-50 h-7 px-2 text-xs flex items-center gap-1"
                           >
                             <Trash2 className="w-3.5 h-3.5" />
                             <span>Xóa</span>
@@ -182,7 +180,6 @@ export function CartDrawer() {
                 <span
                   id="cart-total-price"
                   data-testid="cart-total-price"
-                  data-testid-total="cart-total"
                   className="total-price cart-total text-2xl font-extrabold text-indigo-600"
                 >
                   {totalPrice.toLocaleString("vi-VN")} ₫
