@@ -39,7 +39,10 @@ export function ProductCard({ product }: ProductCardProps) {
   };
 
   return (
-    <Card className="flex flex-col h-full overflow-hidden border border-slate-200 hover:shadow-lg transition-shadow duration-300 group bg-white">
+    <Card
+      id="product-card"
+      className="product-card flex flex-col h-full overflow-hidden border border-slate-200 hover:shadow-lg transition-shadow duration-300 group bg-white"
+    >
       {/* Hình ảnh sản phẩm */}
       <div className="relative aspect-square w-full overflow-hidden bg-slate-100">
         <Image
@@ -118,6 +121,7 @@ export function ProductCard({ product }: ProductCardProps) {
 
         {/* Add to Cart Button (ShadCN UI Button) */}
         <Button
+          id="add-to-cart-btn"
           onClick={handleAddToCart}
           variant={isAdded ? "default" : "default"}
           className={`w-full font-semibold transition-all duration-200 ${

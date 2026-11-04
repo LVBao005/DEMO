@@ -78,12 +78,12 @@ export default function CartPage() {
   // Trạng thái giỏ hàng trống
   if (items.length === 0) {
     return (
-      <main className="container mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+      <main id="cart-section" className="container mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
         <div className="max-w-md mx-auto text-center p-8 sm:p-12 bg-white rounded-3xl border border-slate-200 shadow-sm">
           <div className="w-20 h-20 bg-indigo-50 text-indigo-600 rounded-full flex items-center justify-center mx-auto mb-6">
             <ShoppingBag className="w-10 h-10" />
           </div>
-          <h2 className="text-2xl font-bold text-slate-900 mb-2">
+          <h2 id="empty-cart-msg" className="text-2xl font-bold text-slate-900 mb-2">
             Giỏ hàng của bạn đang trống
           </h2>
           <p className="text-slate-500 text-sm mb-8 leading-relaxed">
@@ -101,7 +101,7 @@ export default function CartPage() {
   }
 
   return (
-    <main className="container mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+    <main id="cart-section" className="container mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
       {/* Breadcrumb & Tiêu đề */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-8">
         <div>
@@ -191,7 +191,7 @@ export default function CartPage() {
                   </span>
                   <span className="text-xs text-slate-400">Đã bao gồm VAT</span>
                 </div>
-                <span className="text-2xl font-extrabold text-indigo-600">
+                <span id="cart-total-price" className="text-2xl font-extrabold text-indigo-600">
                   ${grandTotal.toLocaleString()}
                 </span>
               </div>

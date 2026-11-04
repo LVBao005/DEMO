@@ -17,7 +17,10 @@ export function CartItem({ item }: CartItemProps) {
   const subtotal = item.price * item.quantity;
 
   return (
-    <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between p-4 bg-white border border-slate-200 rounded-xl gap-4 hover:border-slate-300 transition-colors">
+    <div
+      id="cart-item"
+      className="cart-item flex flex-col sm:flex-row items-start sm:items-center justify-between p-4 bg-white border border-slate-200 rounded-xl gap-4 hover:border-slate-300 transition-colors"
+    >
       {/* Ảnh và thông tin cơ bản */}
       <div className="flex items-center gap-4 flex-1 min-w-0 w-full sm:w-auto">
         <div className="relative w-20 h-20 rounded-lg overflow-hidden bg-slate-100 flex-shrink-0 border border-slate-100">
@@ -78,6 +81,7 @@ export function CartItem({ item }: CartItemProps) {
 
         {/* Nút xóa sản phẩm */}
         <Button
+          id="remove-cart-item-btn"
           variant="ghost"
           size="icon"
           onClick={() => removeFromCart(item.id)}
