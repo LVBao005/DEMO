@@ -24,7 +24,7 @@ export default function CartPage() {
   // Tránh hydration mismatch
   if (!isMounted) {
     return (
-      <main className="container mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 text-center">
+      <main id="cart-section" className="container mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 text-center">
         <div className="animate-pulse space-y-4 max-w-md mx-auto">
           <div className="h-8 bg-slate-200 rounded w-1/2 mx-auto"></div>
           <div className="h-32 bg-slate-200 rounded"></div>
@@ -33,8 +33,8 @@ export default function CartPage() {
     );
   }
 
-  const shippingFee = totalPrice > 300 || totalPrice === 0 ? 0 : 15;
-  const grandTotal = totalPrice + shippingFee;
+  const shippingFee = 0;
+  const grandTotal = totalPrice;
 
   const handleCheckout = () => {
     setIsCheckingOut(true);

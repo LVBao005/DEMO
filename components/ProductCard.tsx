@@ -131,12 +131,12 @@ export function ProductCard({ product }: ProductCardProps) {
           {isAdded ? (
             <>
               <Check className="w-4 h-4 mr-1 text-white animate-in zoom-in" />
-              Đã thêm vào giỏ!
+              Đã thêm vào giỏ
             </>
           ) : (
             <>
               <ShoppingCart className="w-4 h-4 mr-1" />
-              Thêm vào giỏ hàng
+              Thêm vào giỏ
             </>
           )}
         </Button>

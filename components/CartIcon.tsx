@@ -20,15 +20,13 @@ export function CartIcon() {
       aria-label="Xem giỏ hàng"
     >
       <ShoppingBag className="w-6 h-6" />
-      {displayCount > 0 && (
-        <Badge
-          id="cart-badge"
-          variant="default"
-          className="absolute -top-1 -right-1 flex h-5 min-w-5 items-center justify-center rounded-full px-1 text-xs font-bold shadow-md bg-indigo-600 text-white animate-in zoom-in-75 duration-200"
-        >
-          {displayCount > 99 ? "99+" : displayCount}
-        </Badge>
-      )}
+      <Badge
+        id="cart-badge"
+        variant="default"
+        className="absolute -top-1 -right-1 flex h-5 min-w-5 items-center justify-center rounded-full px-1 text-xs font-bold shadow-md bg-indigo-600 text-white"
+      >
+        {displayCount}
+      </Badge>
     </Link>
   );
 }
