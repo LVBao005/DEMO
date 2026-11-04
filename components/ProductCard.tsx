@@ -41,6 +41,7 @@ export function ProductCard({ product }: ProductCardProps) {
   return (
     <Card
       id="product-card"
+      data-testid="product-card"
       className="product-card flex flex-col h-full overflow-hidden border border-slate-200 hover:shadow-lg transition-shadow duration-300 group bg-white"
     >
       {/* Hình ảnh sản phẩm */}
@@ -78,7 +79,7 @@ export function ProductCard({ product }: ProductCardProps) {
 
         <div className="flex items-baseline justify-between pt-2 border-t border-slate-100">
           <span className="text-2xl font-bold text-slate-900">
-            ${product.price.toLocaleString("en-US")}
+            {product.price.toLocaleString("vi-VN")} ₫
           </span>
           {product.rating && (
             <span className="text-xs font-semibold text-amber-600 bg-amber-50 px-2 py-0.5 rounded-full">
@@ -101,7 +102,7 @@ export function ProductCard({ product }: ProductCardProps) {
               onClick={handleDecrease}
               disabled={quantity <= 1}
               aria-label="Giảm số lượng"
-              className="p-1.5 hover:bg-slate-200 disabled:opacity-30 disabled:cursor-not-allowed transition-colors text-slate-700"
+              className="p-1.5 hover:bg-slate-200 disabled:opacity-30 disabled:cursor-not-allowed transition-colors text-slate-700 cursor-pointer"
             >
               <Minus className="w-3.5 h-3.5" />
             </button>
@@ -112,7 +113,7 @@ export function ProductCard({ product }: ProductCardProps) {
               type="button"
               onClick={handleIncrease}
               aria-label="Tăng số lượng"
-              className="p-1.5 hover:bg-slate-200 transition-colors text-slate-700"
+              className="p-1.5 hover:bg-slate-200 transition-colors text-slate-700 cursor-pointer"
             >
               <Plus className="w-3.5 h-3.5" />
             </button>
@@ -122,9 +123,10 @@ export function ProductCard({ product }: ProductCardProps) {
         {/* Add to Cart Button (ShadCN UI Button) */}
         <Button
           id="add-to-cart-btn"
+          data-testid="add-to-cart-btn"
           onClick={handleAddToCart}
-          variant={isAdded ? "default" : "default"}
-          className={`w-full font-semibold transition-all duration-200 ${
+          variant="default"
+          className={`w-full font-semibold transition-all duration-200 cursor-pointer ${
             isAdded ? "bg-emerald-600 hover:bg-emerald-700" : "bg-indigo-600 hover:bg-indigo-700"
           }`}
         >

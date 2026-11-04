@@ -24,7 +24,13 @@ export default function CartPage() {
   // Tránh hydration mismatch
   if (!isMounted) {
     return (
-      <main id="cart-section" className="container mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 text-center">
+      <main
+        id="cart-section"
+        data-testid="cart-section"
+        data-testid-drawer="cart-drawer"
+        data-testid="cart-drawer"
+        className="container mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 text-center"
+      >
         <div className="animate-pulse space-y-4 max-w-md mx-auto">
           <div className="h-8 bg-slate-200 rounded w-1/2 mx-auto"></div>
           <div className="h-32 bg-slate-200 rounded"></div>
@@ -78,19 +84,29 @@ export default function CartPage() {
   // Trạng thái giỏ hàng trống
   if (items.length === 0) {
     return (
-      <main id="cart-section" className="container mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-        <div className="max-w-md mx-auto text-center p-8 sm:p-12 bg-white rounded-3xl border border-slate-200 shadow-sm">
+      <main
+        id="cart-section"
+        data-testid="cart-section"
+        data-testid-drawer="cart-drawer"
+        data-testid="cart-drawer"
+        className="container mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8"
+      >
+        <div
+          id="empty-cart-msg"
+          data-testid="empty-cart-msg"
+          className="max-w-md mx-auto text-center p-8 sm:p-12 bg-white rounded-3xl border border-slate-200 shadow-sm"
+        >
           <div className="w-20 h-20 bg-indigo-50 text-indigo-600 rounded-full flex items-center justify-center mx-auto mb-6">
             <ShoppingBag className="w-10 h-10" />
           </div>
-          <h2 id="empty-cart-msg" className="text-2xl font-bold text-slate-900 mb-2">
-            Giỏ hàng của bạn đang trống
+          <h2 className="text-2xl font-bold text-slate-900 mb-2">
+            Giỏ hàng trống
           </h2>
           <p className="text-slate-500 text-sm mb-8 leading-relaxed">
-            Bạn chưa thêm bất kỳ sản phẩm nào vào giỏ hàng. Hãy khám phá danh sách sản phẩm để tìm món đồ ưng ý nhé!
+            Your cart is empty. Bạn chưa thêm bất kỳ sản phẩm nào vào giỏ hàng.
           </p>
           <Link href="/">
-            <Button className="w-full bg-indigo-600 hover:bg-indigo-700 font-semibold shadow-md shadow-indigo-100 py-6">
+            <Button className="w-full bg-indigo-600 hover:bg-indigo-700 font-semibold shadow-md shadow-indigo-100 py-6 cursor-pointer">
               <ArrowLeft className="w-4 h-4 mr-2" />
               Khám phá sản phẩm ngay
             </Button>
@@ -101,7 +117,13 @@ export default function CartPage() {
   }
 
   return (
-    <main id="cart-section" className="container mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+    <main
+      id="cart-section"
+      data-testid="cart-section"
+      data-testid-drawer="cart-drawer"
+      data-testid="cart-drawer"
+      className="container mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8"
+    >
       {/* Breadcrumb & Tiêu đề */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-8">
         <div>
@@ -125,7 +147,7 @@ export default function CartPage() {
           variant="outline"
           size="sm"
           onClick={clearCart}
-          className="text-red-600 border-red-200 hover:bg-red-50 hover:text-red-700 self-start sm:self-auto"
+          className="text-red-600 border-red-200 hover:bg-red-50 hover:text-red-700 self-start sm:self-auto cursor-pointer"
         >
           <Trash2 className="w-4 h-4 mr-1.5" />
           Xóa toàn bộ giỏ hàng
@@ -163,26 +185,16 @@ export default function CartPage() {
               <div className="flex justify-between text-sm text-slate-600">
                 <span>Tạm tính ({totalItems} sản phẩm)</span>
                 <span className="font-semibold text-slate-900">
-                  ${totalPrice.toLocaleString("en-US")}
+                  {totalPrice.toLocaleString("vi-VN")} ₫
                 </span>
               </div>
 
               <div className="flex justify-between text-sm text-slate-600">
                 <span>Phí vận chuyển</span>
                 <span className="font-semibold text-slate-900">
-                  {shippingFee === 0 ? (
-                    <span className="text-emerald-600 font-bold">Miễn phí</span>
-                  ) : (
-                    `$${shippingFee}`
-                  )}
+                  <span className="text-emerald-600 font-bold">Miễn phí</span>
                 </span>
               </div>
-
-              {shippingFee > 0 && (
-                <p className="text-[11px] text-amber-700 bg-amber-50 p-2.5 rounded-lg border border-amber-200">
-                  💡 Mua thêm ${(300 - totalPrice).toLocaleString("en-US")} để được miễn phí vận chuyển!
-                </p>
-              )}
 
               <div className="border-t border-slate-100 pt-4 flex justify-between items-baseline">
                 <div>
@@ -191,8 +203,13 @@ export default function CartPage() {
                   </span>
                   <span className="text-xs text-slate-400">Đã bao gồm VAT</span>
                 </div>
-                <span id="cart-total-price" className="text-2xl font-extrabold text-indigo-600">
-                  ${grandTotal.toLocaleString("en-US")}
+                <span
+                  id="cart-total-price"
+                  data-testid="cart-total-price"
+                  data-testid-total="cart-total"
+                  className="total-price cart-total text-2xl font-extrabold text-indigo-600"
+                >
+                  {grandTotal.toLocaleString("vi-VN")} ₫
                 </span>
               </div>
 
@@ -200,7 +217,7 @@ export default function CartPage() {
               <Button
                 onClick={handleCheckout}
                 disabled={isCheckingOut}
-                className="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-6 text-base shadow-md shadow-indigo-100 mt-2"
+                className="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-6 text-base shadow-md shadow-indigo-100 mt-2 cursor-pointer"
               >
                 {isCheckingOut ? (
                   "Đang xử lý đơn hàng..."

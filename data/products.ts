@@ -4,7 +4,7 @@ export const PRODUCTS: Product[] = [
   {
     id: "prod-1",
     name: "Tai nghe Không dây Sony WH-1000XM5",
-    price: 349,
+    price: 150000,
     category: "Audio",
     description: "Công nghệ chống ồn đỉnh cao hàng đầu thế giới với 8 micro và bộ xử lý V1/QN1 tích hợp.",
     image: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=800&auto=format&fit=crop&q=80",
@@ -14,7 +14,7 @@ export const PRODUCTS: Product[] = [
   {
     id: "prod-2",
     name: "Bàn phím cơ Keychron Q1 Pro Wireless",
-    price: 199,
+    price: 250000,
     category: "Phụ kiện PC",
     description: "Khung nhôm nguyên khối CNC, kết nối không dây Bluetooth 5.1 và có dây Type-C, switch Gateron Jupiter.",
     image: "https://images.unsplash.com/photo-1587829741301-dc798b83add3?w=800&auto=format&fit=crop&q=80",
@@ -24,7 +24,7 @@ export const PRODUCTS: Product[] = [
   {
     id: "prod-3",
     name: "Chuột Công thái học Logitech MX Master 3S",
-    price: 99,
+    price: 90000,
     category: "Phụ kiện PC",
     description: "Cảm biến 8K DPI Darkfield hoạt động trên mọi bề mặt, nút cuộn điện từ MagSpeed cực nhanh.",
     image: "https://images.unsplash.com/photo-1615663245857-ac93bb7c39e7?w=800&auto=format&fit=crop&q=80",
@@ -33,7 +33,7 @@ export const PRODUCTS: Product[] = [
   {
     id: "prod-4",
     name: "Đồng hồ thông minh Apple Watch Ultra 2",
-    price: 799,
+    price: 500000,
     category: "Wearable",
     description: "Vỏ titan 49mm chuẩn hàng không, màn hình sáng 3000 nits, GPS tần số kép chính xác cao.",
     image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=800&auto=format&fit=crop&q=80",
@@ -43,7 +43,7 @@ export const PRODUCTS: Product[] = [
   {
     id: "prod-5",
     name: "Loa Bluetooth Di động Marshall Emberton II",
-    price: 169,
+    price: 180000,
     category: "Audio",
     description: "Âm thanh đa hướng 360 độ True Stereophonic, thời lượng pin hơn 30 giờ chơi nhạc liên tục.",
     image: "https://images.unsplash.com/photo-1545454675-3531b543be5d?w=800&auto=format&fit=crop&q=80",
@@ -52,7 +52,7 @@ export const PRODUCTS: Product[] = [
   {
     id: "prod-6",
     name: "Máy ảnh Không gương lật Fujifilm X-T5",
-    price: 1699,
+    price: 1200000,
     category: "Camera",
     description: "Cảm biến X-Trans CMOS 5 HR 40.2MP, chống rung thân máy 5 trục 7-stop, quay video 6.2K.",
     image: "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=800&auto=format&fit=crop&q=80",
@@ -62,7 +62,7 @@ export const PRODUCTS: Product[] = [
   {
     id: "prod-7",
     name: "Ốp lưng Da cao cấp MagSafe cho iPhone",
-    price: 49,
+    price: 50000,
     category: "Phụ kiện",
     description: "Chất liệu da bò thật cao cấp, nam châm tích hợp căn chỉnh chuẩn xác khi sạc không dây.",
     image: "https://images.unsplash.com/photo-1601593346740-925612772716?w=800&auto=format&fit=crop&q=80",
@@ -71,7 +71,7 @@ export const PRODUCTS: Product[] = [
   {
     id: "prod-8",
     name: "Đèn bàn làm việc BenQ ScreenBar Halo",
-    price: 179,
+    price: 170000,
     category: "Bàn làm việc",
     description: "Đèn kẹp màn hình chống chói độc quyền, điều khiển không dây cảm ứng xoay mượt mà.",
     image: "https://images.unsplash.com/photo-1507473885765-e6ed057f782c?w=800&auto=format&fit=crop&q=80",

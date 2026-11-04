@@ -14,6 +14,10 @@ interface CartContextType {
   isMounted: boolean;
   lastAddedItem: { product: Product; quantity: number } | null;
   dismissToast: () => void;
+  isDrawerOpen: boolean;
+  openDrawer: () => void;
+  closeDrawer: () => void;
+  toggleDrawer: () => void;
 }
 
 const CartContext = createContext<CartContextType | undefined>(undefined);
@@ -23,10 +27,15 @@ const STORAGE_KEY = "shopping_cart_data";
 export function CartProvider({ children }: { children: React.ReactNode }) {
   const [items, setItems] = useState<CartItem[]>([]);
   const [isMounted, setIsMounted] = useState(false);
+  const [isDrawerOpen, setIsDrawerOpen] = useState(false);
   const [lastAddedItem, setLastAddedItem] = useState<{
     product: Product;
     quantity: number;
   } | null>(null);
+
+  const openDrawer = () => setIsDrawerOpen(true);
+  const closeDrawer = () => setIsDrawerOpen(false);
+  const toggleDrawer = () => setIsDrawerOpen((prev) => !prev);
 
   // 1. Tải dữ liệu giỏ hàng từ Local Storage khi trang load
   useEffect(() => {
@@ -128,6 +137,10 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
         isMounted,
         lastAddedItem,
         dismissToast,
+        isDrawerOpen,
+        openDrawer,
+        closeDrawer,
+        toggleDrawer,
       }}
     >
       {children}

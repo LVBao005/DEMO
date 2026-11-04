@@ -19,6 +19,7 @@ export function CartItem({ item }: CartItemProps) {
   return (
     <div
       id="cart-item"
+      data-testid="cart-item"
       className="cart-item flex flex-col sm:flex-row items-start sm:items-center justify-between p-4 bg-white border border-slate-200 rounded-xl gap-4 hover:border-slate-300 transition-colors"
     >
       {/* Ảnh và thông tin cơ bản */}
@@ -41,7 +42,7 @@ export function CartItem({ item }: CartItemProps) {
             {item.name}
           </h4>
           <span className="text-sm font-medium text-slate-500 mt-1">
-            Đơn giá: <strong className="text-slate-800">${item.price.toLocaleString("en-US")}</strong>
+            Đơn giá: <strong className="text-slate-800">{item.price.toLocaleString("vi-VN")} ₫</strong>
           </span>
         </div>
       </div>
@@ -54,7 +55,7 @@ export function CartItem({ item }: CartItemProps) {
             type="button"
             onClick={() => updateQuantity(item.id, item.quantity - 1)}
             aria-label="Giảm số lượng"
-            className="p-2 hover:bg-slate-200 text-slate-700 transition-colors"
+            className="p-2 hover:bg-slate-200 text-slate-700 transition-colors cursor-pointer"
           >
             <Minus className="w-3.5 h-3.5" />
           </button>
@@ -65,28 +66,29 @@ export function CartItem({ item }: CartItemProps) {
             type="button"
             onClick={() => updateQuantity(item.id, item.quantity + 1)}
             aria-label="Tăng số lượng"
-            className="p-2 hover:bg-slate-200 text-slate-700 transition-colors"
+            className="p-2 hover:bg-slate-200 text-slate-700 transition-colors cursor-pointer"
           >
             <Plus className="w-3.5 h-3.5" />
           </button>
         </div>
 
         {/* Thành tiền (Subtotal) */}
-        <div className="text-right min-w-[90px]">
+        <div className="text-right min-w-[100px]">
           <span className="block text-xs text-slate-400">Thành tiền</span>
           <span className="text-base font-bold text-slate-900">
-            ${subtotal.toLocaleString("en-US")}
+            {subtotal.toLocaleString("vi-VN")} ₫
           </span>
         </div>
 
         {/* Nút xóa sản phẩm */}
         <Button
           id="remove-cart-item-btn"
+          data-testid="remove-cart-item-btn"
           variant="ghost"
           size="sm"
           onClick={() => removeFromCart(item.id)}
-          aria-label="Xóa sản phẩm"
-          className="text-red-500 hover:text-red-700 hover:bg-red-50 font-medium text-xs px-2.5 py-1.5 flex items-center gap-1 rounded-lg transition-colors"
+          aria-label="Xóa"
+          className="remove-cart-item-btn text-red-500 hover:text-red-700 hover:bg-red-50 font-medium text-xs px-2.5 py-1.5 flex items-center gap-1 rounded-lg transition-colors cursor-pointer"
         >
           <Trash2 className="w-4 h-4" />
           <span>Xóa</span>
